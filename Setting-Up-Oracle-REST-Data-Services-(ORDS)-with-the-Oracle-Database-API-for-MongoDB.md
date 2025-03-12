@@ -1,5 +1,3 @@
-# Setting Up Oracle REST Data Services (ORDS) with the Oracle Database API for MongoDB
-
 This document provides 'quick-start' instructions for installing and configuring **Oracle REST Data Services (ORDS)** to enable the **Oracle Database API for MongoDB** on an Oracle Database running on **Oracle Exadata Cloud Service (ExaCS)** or any supported Oracle environment. Please be aware this document is intended to assist in setting up a development environment and is not a replacement for official documentation. It is highly recommended to review official documentation prior to implementation on production systems.
 
 ---
