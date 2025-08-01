@@ -193,7 +193,7 @@ mongosh --tlsAllowInvalidCertificates --verbose \
 Replace `matt` and `localhost` as needed for your environment.
 
 
-Using --tlsCAFile is more secure than bypassing validation, especially in test and internal environments where you control the certificate chain. In order to test, transfer the ORDS **self-signed.pem** file to your client system.
+Using --tlsCAFile is more secure than bypassing validation, especially in test and internal environments where you control the certificate chain. **In order to test, transfer the ORDS _self-signed.pem_ file to your client system**.
 
 Then connect to the ORDS MongoDB API endpoint like this:
 
