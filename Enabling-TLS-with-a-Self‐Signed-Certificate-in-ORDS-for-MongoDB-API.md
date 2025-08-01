@@ -1,3 +1,6 @@
+
+# Enabling TLS with a Self-Signed Certificate in ORDS for MongoDB API
+
 ## Overview
 This runbook describes how use the self-signed certificate Oracle REST Data Services (ORDS) generates for usage with the Oracle Database API for MongoDB. It enables TLS communication for development or internal use cases.
 
@@ -41,6 +44,31 @@ subjectAltName = @alt_names
 DNS.1 = localhost
 EOF
 ```
+
+To support certificates files using an **IP address** and **localhost**, use the following configuration:
+```bash
+cat > /tmp/ords_cert.cnf <<EOF
+[req]
+default_bits = 2048
+prompt = no
+default_md = sha256
+req_extensions = req_ext
+distinguished_name = dn
+
+[dn]
+CN = 10.0.0.78
+
+[req_ext]
+basicConstraints = critical,CA:TRUE
+keyUsage = digitalSignature, keyCertSign, cRLSign
+subjectAltName = @alt_names
+
+[alt_names]
+IP.1 = 10.0.0.78
+DNS.1 = localhost
+EOF
+```
+*Regardless of using a specific IP address or localhost, all instructions from this point remain the same.*
 
 Next create the required certificate files with our configuration like so:
 ```bash
@@ -156,7 +184,6 @@ MongoDB clients like ```mongosh``` expect the server’s TLS certificate to be s
 - Ignores the certificate validation (--tlsAllowInvalidCertificates)
 - Explicitly trusts the certificate by specifying a CA file via --tlsCAFile.
 
-
 When connecting using `mongosh`, you'll need to allow the invalid self-signed cert:
 
 ```bash
@@ -166,7 +193,7 @@ mongosh --tlsAllowInvalidCertificates --verbose \
 Replace `matt` and `localhost` as needed for your environment.
 
 
-Using --tlsCAFile is more secure than bypassing validation, especially in test and internal environments where you control the certificate chain. In order to test, transfer the ORDS self-signed.pem file to your client system.
+Using --tlsCAFile is more secure than bypassing validation, especially in test and internal environments where you control the certificate chain. In order to test, transfer the ORDS **self-signed.pem** file to your client system.
 
 Then connect to the ORDS MongoDB API endpoint like this:
 
@@ -176,6 +203,11 @@ mongosh --tls --tlsCAFile /tmp/self-signed.pem --verbose \
 ```
 Replace `matt` and `localhost` as needed for your environment.
 
+```bash
+mongosh --tls --tlsCAFile /tmp/self-signed.pem --verbose \
+  "mongodb://matt@10.0.0.78:27017/matt?authMechanism=PLAIN&authSource=\$external&retryWrites=false&loadBalanced=true"
+```
+Replace `matt` and `10.0.0.78` as needed for your environment.
 
 ---
 
