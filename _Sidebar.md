@@ -1,0 +1,4 @@
+## ORDS for MongoDB API Setup Guides
+
+1. [Setting Up Oracle REST Data Services (ORDS) with the Oracle Database API for MongoDB](https://github.com/oramatt/mongotools/wiki/Setting-Up-Oracle-REST-Data-Services-(ORDS)-with-the-Oracle-Database-API-for-MongoDB)
+1. [Enabling TLS with a Self‐Signed Certificate in ORDS for MongoDB API](https://github.com/oramatt/mongotools/wiki/Enabling-TLS-with-a-Self%E2%80%90Signed-Certificate-in-ORDS-for-MongoDB-API)
