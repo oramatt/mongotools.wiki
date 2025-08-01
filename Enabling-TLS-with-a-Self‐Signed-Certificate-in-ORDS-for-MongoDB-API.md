@@ -224,24 +224,25 @@ This guide walks through the configuration setup for ORDS using self-signed cert
 - This is for non-production demonstrations only.
 
 - **DNS vs IP Address Usage in TLS Certificates**
-When enabling TLS with self-signed certificates, it’s important to understand how clients validate server identity during the TLS handshake. Modern clients, including MongoDB utilities like `mongosh`, do not rely on the certificate’s Common Name (CN) alone for hostname verification. Instead, they require the presence of a `subjectAltName` (SAN) extension in the certificate that explicitly lists the DNS names and/or IP addresses the certificate is valid for.
 
-In this runbook, we define SAN values using the `[alt_names]` section of a custom OpenSSL configuration file (`ords_cert.cnf`). This file is used during certificate generation to ensure compatibility with MongoDB tools:
+  When enabling TLS with self-signed certificates, it’s important to understand how clients validate server identity during the TLS handshake. Modern clients, including MongoDB utilities like `mongosh`, do not rely on the certificate’s Common Name (CN) alone for hostname verification. Instead, they require the presence of a `subjectAltName` (SAN) extension in the certificate that explicitly lists the DNS names and/or IP addresses the certificate is valid for.
 
-```ini
-[alt_names]
-DNS.1 = localhost
-IP.1 = 10.0.0.78
-```
+  In this runbook, we define SAN values using the `[alt_names]` section of a custom OpenSSL configuration file (`ords_cert.cnf`). This file is used during certificate generation to ensure compatibility with MongoDB tools:
 
-This configuration allows connections to succeed whether clients connect using localhost or the IP address 10.0.0.78. By including both types of SAN entries, the self-signed certificate can be validated successfully in a broader set of environments — including development machines, containerized deployments, and static IP setups — without triggering TLS verification errors.
+  ```ini
+  [alt_names]
+  DNS.1 = localhost
+  IP.1 = 10.0.0.78
+  ```
 
-Failing to include the appropriate SAN entries can result in errors such as:
-- self-signed certificate
-- unable to verify the first certificate
-- hostname/IP does not match certificate alt names
+  This configuration allows connections to succeed whether clients connect using localhost or the IP address 10.0.0.78. By including both types of SAN entries, the self-signed certificate can be validated successfully in a broader set of environments — including development machines, containerized deployments, and static IP setups — without triggering TLS verification errors.
 
-Including both DNS and IP entries in the SAN ensures a reliable and secure connection experience during development and testing. This practice is ONLY recommended when generating self-signed certificates for internal use or demonstrations.
+  Failing to include the appropriate SAN entries can result in errors such as:
+  - self-signed certificate
+  - unable to verify the first certificate
+  - hostname/IP does not match certificate alt names
+
+  Including both DNS and IP entries in the SAN ensures a reliable and secure connection experience during development and testing. This practice is ONLY recommended when generating self-signed certificates for internal use or demonstrations.
 
 
 ### **Questions/problems/errors/need help**
