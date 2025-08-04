@@ -64,7 +64,7 @@ keyUsage = digitalSignature, keyCertSign, cRLSign
 subjectAltName = @alt_names
 
 [alt_names]
-IP.1 = 10.0.0.78z
+IP.1 = 10.0.0.78
 DNS.1 = localhost
 DNS.2 = orcllinux
 DNS.3 = ordslinux
