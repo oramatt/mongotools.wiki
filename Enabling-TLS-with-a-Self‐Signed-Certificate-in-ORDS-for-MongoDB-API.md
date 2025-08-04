@@ -45,7 +45,7 @@ DNS.1 = localhost
 EOF
 ```
 
-To support certificates files using an **IP address** and **localhost**, use the following configuration:
+To support certificates files using an **IP address**, **localhost**, and **alias names** use the following configuration:
 ```bash
 cat > /tmp/ords_cert.cnf <<EOF
 [req]
@@ -64,8 +64,13 @@ keyUsage = digitalSignature, keyCertSign, cRLSign
 subjectAltName = @alt_names
 
 [alt_names]
-IP.1 = 10.0.0.78
+IP.1 = 10.0.0.78z
 DNS.1 = localhost
+DNS.2 = orcllinux
+DNS.3 = ordslinux
+DNS.4 = notrealsvr
+DNS.5 = oramatt.notathing.com
+
 EOF
 ```
 *Regardless of using a specific IP address or localhost, all instructions from this point remain the same.*
@@ -231,11 +236,15 @@ This guide walks through the configuration setup for ORDS using self-signed cert
 
   ```ini
   [alt_names]
+  IP.1 = 10.0.0.78z
   DNS.1 = localhost
-  IP.1 = 10.0.0.78
+  DNS.2 = orcllinux
+  DNS.3 = ordslinux
+  DNS.4 = notrealsvr
+  DNS.5 = oramatt.notathing.com
   ```
 
-  This configuration allows connections to succeed whether clients connect using localhost or the IP address 10.0.0.78. By including both types of SAN entries, the self-signed certificate can be validated successfully in a broader set of environments — including development machines, containerized deployments, and static IP setups — without triggering TLS verification errors.
+  This configuration allows connections to succeed whether clients connect using ```localhost```,the ```IP address 10.0.0.78```, or using an alias that is resolved either by ```/etc/hosts``` or DNS. By including both types of SAN entries, the self-signed certificate can be validated successfully in a broader set of environments, including development machines, containerized deployments, and static IP setups,  without triggering TLS verification errors.
 
   Failing to include the appropriate SAN entries can result in errors such as:
   - self-signed certificate
