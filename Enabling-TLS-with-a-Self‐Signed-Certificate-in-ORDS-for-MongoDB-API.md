@@ -1,6 +1,3 @@
-
-# Enabling TLS with a Self-Signed Certificate in ORDS for MongoDB API
-
 ## Overview
 This runbook describes how use the self-signed certificate Oracle REST Data Services (ORDS) generates for usage with the Oracle Database API for MongoDB. It enables TLS communication for development or internal use cases.
 
