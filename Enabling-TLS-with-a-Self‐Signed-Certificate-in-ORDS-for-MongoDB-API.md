@@ -54,7 +54,7 @@ distinguished_name = dn
 
 [dn]
 CN = localhost
-CN = 10.0.0.80
+#CN = 10.0.0.80
 
 [req_ext]
 basicConstraints = critical,CA:TRUE
