@@ -53,7 +53,8 @@ req_extensions = req_ext
 distinguished_name = dn
 
 [dn]
-CN = 10.0.0.78
+CN = localhost
+CN = 10.0.0.80
 
 [req_ext]
 basicConstraints = critical,CA:TRUE
