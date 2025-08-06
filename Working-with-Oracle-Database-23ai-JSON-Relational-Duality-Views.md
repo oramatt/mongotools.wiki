@@ -145,6 +145,25 @@ INSERT INTO films_dv (data) VALUES (
 );
 ```
 
+```js
+db.films_dv.insertOne({
+  _id: 1004,
+  title: "JSON Chronicles",
+  description: "Epic tale of data transformation",
+  languageId: 1,
+  rentalRate: 4.99,
+  actors: [
+    {
+      actorId: 1,
+      actor: {
+        actorId: 1
+      }
+    }
+  ]
+});
+
+```
+
 ### READ Operations
 
 **Simple JSON Queries:**
@@ -156,8 +175,29 @@ FROM customers_dv
 WHERE json_value(data, '$.addressId') IN (
   SELECT json_value(data, '$._id') 
   FROM addresses_dv 
-  WHERE json_value(data, '$.cityId') = 300
+  WHERE json_value(data, '$.cityId') = 10
 );
+```
+
+```js
+const matchingAddresses = db.addresses_dv
+  .find({ cityId: 10 }, { _id: 1 })
+  .toArray()
+  .map(doc => doc._id);
+db.customers_dv.aggregate([
+  {
+    $match: {
+      addressId: { $in: matchingAddresses }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      name: "$firstName",
+      email: 1
+    }
+  }
+]);
 ```
 
 **Complex Array Queries:**
@@ -166,6 +206,22 @@ WHERE json_value(data, '$.addressId') IN (
 SELECT json_value(data, '$.title') as film_title
 FROM films_dv 
 WHERE json_exists(data, '$.actors[*] ? (@.actor.firstName == "TOM")');
+```
+
+```js
+db.films_dv.aggregate([
+  {
+    $match: {
+      "actors.actor.firstName": "TOM"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      title: 1
+    }
+  }
+]);
 ```
 
 **Aggregation with JSON:**
@@ -177,6 +233,32 @@ SELECT
   AVG(json_value(data, '$.payments[0].amount')) as avg_payment
 FROM rentals_dv
 GROUP BY json_value(data, '$.inventory.film.rating');
+```
+
+```js
+db.rentals_dv.aggregate([
+  {
+    $addFields: {
+      firstPayment: { $first: "$payments" }
+    }
+  },
+  {
+    $group: {
+      _id: "$inventory.film.rating",
+      rental_count: { $sum: 1 },
+      avg_payment: { $avg: "$firstPayment.amount" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      rating: "$_id",
+      rental_count: 1,
+      avg_payment: 1
+    }
+  }
+]);
+
 ```
 
 ### UPDATE Operations
@@ -192,6 +274,18 @@ SET data = json_transform(data,
 WHERE json_value(data, '$._id') = 1000;
 ```
 
+```js
+db.customers_dv.updateOne(
+  { _id: 1000 },          // WHERE json_value(data, '$._id') = 1000
+  {
+    $set: {
+      email: "newemail@domain.com",  // SET '$.email' = ...
+      active: "1"                    // SET '$.active' = ...
+    }
+  }
+);
+```
+
 **Conditional Updates:**
 ```sql
 -- Increase rental rates for popular films
@@ -202,6 +296,19 @@ SET data = json_transform(data,
 WHERE json_value(data, '$.rating') IN ('PG', 'PG-13');
 ```
 
+```js
+db.films_dv.updateMany(
+  {
+    rating: { $in: ["PG", "PG-13"] },
+    rentalRate: { $exists: true }
+  },
+  {
+    $inc: { rentalRate: 0.5 }
+  }
+);
+```
+
+<!-- testing
 **Array Management:**
 ```sql
 -- Add actor to film (through films_dv)
@@ -213,7 +320,9 @@ SET data = json_transform(data,
   )
 )
 WHERE json_value(data, '$._id') = 1;
+
 ```
+--> 
 
 ### DELETE Operations
 
@@ -224,11 +333,19 @@ DELETE FROM customers_dv
 WHERE json_value(data, '$._id') = 1001;
 ```
 
+```js
+db.customers_dv.deleteOne({ _id: 1001 });
+```
+
 **Conditional Deletion:**
 ```sql
 -- Remove inactive customers
 DELETE FROM customers_dv 
 WHERE json_value(data, '$.active') = '0';
+```
+
+```js
+db.customers_dv.deleteMany({ active: "0" });
 ```
 
 ## Benefits for JSON Developers
@@ -545,45 +662,44 @@ CREATE OR REPLACE JSON RELATIONAL DUALITY VIEW addresses_dv AS
 ### 2 Film Catalog Views
 
 ```sql
--- Complete Film Catalog with Relationships
-CREATE OR REPLACE JSON RELATIONAL DUALITY VIEW films_dv AS
-  film @insert @update @delete
-  {
-    _id: film_id,
-    title: title,
-    description: description,
-    releaseYear: release_year,
-    languageId: language_id,
-    rentalDuration: rental_duration,
-    rentalRate: rental_rate,
-    length: length,
-    replacementCost: replacement_cost,
-    rating: rating,
-    specialFeatures: special_features,
-    actors: film_actor @insert @update @delete
-    [
-      {
-        actorId: actor_id,
-        actor: actor @update
-        {
-          actorId: actor_id,
-          firstName: first_name,
-          lastName: last_name
-        }
-      }
-    ],
-    categories: film_category @insert @update @delete
-    [
-      {
-        categoryId: category_id,
-        category: category @update
-        {
-          categoryId: category_id,
-          categoryName: name
-        }
-      }
-    ]
-  };
+-- Complete Film Catalog with Relationships using GraphQL
+-- The database will derive relationships from database
+CREATE OR REPLACE JSON RELATIONAL DUALITY VIEW films_dv  AS
+film @insert @update @delete
+{
+  _id: film_id
+  title: title
+  description: description
+  releaseYear: release_year
+  languageId: language_id
+  rentalDuration: rental_duration
+  rentalRate: rental_rate
+  length: length
+  replacementCost: replacement_cost
+  rating: rating
+  specialFeatures: special_features
+
+  actors: film_actor @insert @update @delete
+  [{
+    actorId: actor_id
+    actor: actor @update
+    {
+      actorId: actor_id
+      firstName: first_name
+      lastName: last_name
+    }
+  }]
+
+  categories: film_category @insert @update @delete
+  [{
+    categoryId: category_id
+    category: category @update
+    {
+      categoryId: category_id
+      categoryName: name
+    }
+  }]
+};
 
 -- Simplified Film Management
 CREATE OR REPLACE JSON RELATIONAL DUALITY VIEW films_simple_dv AS
@@ -831,7 +947,7 @@ SELECT
   json_value(data, '$.email') as email,
   json_value(data, '$.active') as status
 FROM customers_dv 
-WHERE json_value(data, '$._id') = 1000;
+WHERE json_value(data, '$._id') = 99;
 
 -- READ: Complex film analysis
 SELECT 
@@ -848,7 +964,7 @@ SET data = json_transform(data,
   SET '$.email' = 'alice.updated@jsondev.com',
   SET '$.active' = '1'
 )
-WHERE json_value(data, '$._id') = 1000;
+WHERE json_value(data, '$._id') = 99;
 
 -- UPDATE: Update film details
 UPDATE films_simple_dv 
