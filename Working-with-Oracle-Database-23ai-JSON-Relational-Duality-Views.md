@@ -384,26 +384,6 @@ db.customers_dv.deleteMany({ active: "0" });
 - Triggers fire on JSON document changes
 - Audit trails maintained automatically
 
-## Migration Strategy for MongoDB Applications
-
-### Phase 1: Create Duality Views
-1. Analyze existing MongoDB collections and document structures
-2. Map to relational tables with appropriate foreign key relationships
-3. Create JSON Relational Duality Views that mirror MongoDB collection interfaces
-4. Test CRUD operations for compatibility
-
-### Phase 2: Application Integration
-1. Update connection strings to point to Oracle
-2. Replace MongoDB queries with JSON path expressions
-3. Modify insert/update operations to use `json_transform`
-4. Add transaction management (commit/rollback)
-
-### Phase 3: Enhanced Capabilities
-1. Leverage SQL for complex analytics not possible in MongoDB
-2. Add relational reporting alongside JSON operations
-3. Implement cross-collection JOINs using SQL
-4. Utilize Oracle enterprise features (partitioning, compression, etc.)
-
 ## Use Case Examples
 
 ### E-commerce Application
@@ -416,7 +396,7 @@ db.customers_dv.deleteMany({ active: "0" });
 - **Users Duality View**: User profiles with roles and permissions
 - **Media Duality View**: Asset management with metadata and usage tracking
 
-### Registration System (Your App)
+### Registration System
 - **Registrations Duality View**: User registrations with geographic data
 - **Events Duality View**: Event management with attendee arrays
 - **Analytics Duality View**: Aggregated data for reporting dashboards
