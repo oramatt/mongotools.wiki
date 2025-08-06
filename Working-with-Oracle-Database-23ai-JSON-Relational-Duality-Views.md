@@ -6,7 +6,7 @@ JSON Relational Duality Views in Oracle Database 23ai bridge the gap between JSO
 
 ### Background and History
 
-The Sakila database is a widely-used sample database originally developed by MySQL AB to demonstrate the capabilities of MySQL database server. Named after a town in Nepal, Sakila has become the de facto standard sample database for learning and demonstrating database concepts across multiple database platforms.
+The Sakila database is a widely-used sample database originally developed by MySQL AB to demonstrate the capabilities of MySQL database server. Sakila has become the de facto standard sample database for learning and demonstrating database concepts across multiple database platforms.
 
 **Evolution Across Database Platforms:**
 - **Original MySQL Version**: Created by MySQL as a replacement for the older "world" sample database
