@@ -510,7 +510,7 @@ It's that simple. No migration projects, no data synchronization, no additional 
 
 ## Appendix: JSON Relational Duality View DDL
 
-### A.1 Customer Management Views
+### 1 Customer Management Views
 
 ```sql
 -- Customer with Address Hierarchy
@@ -542,7 +542,7 @@ CREATE OR REPLACE JSON RELATIONAL DUALITY VIEW addresses_dv AS
   };
 ```
 
-### A.2 Film Catalog Views
+### 2 Film Catalog Views
 
 ```sql
 -- Complete Film Catalog with Relationships
@@ -603,7 +603,7 @@ CREATE OR REPLACE JSON RELATIONAL DUALITY VIEW films_simple_dv AS
   };
 ```
 
-### A.3 Actor and Content Views
+### 3 Actor and Content Views
 
 ```sql
 -- Actor Filmography Management
@@ -630,7 +630,7 @@ CREATE OR REPLACE JSON RELATIONAL DUALITY VIEW actors_dv AS
   };
 ```
 
-### A.4 Business Operations Views
+### 4 Business Operations Views
 
 ```sql
 -- Rental Transaction Management
@@ -764,7 +764,7 @@ CREATE OR REPLACE JSON RELATIONAL DUALITY VIEW staff_details_dv AS
   };
 ```
 
-### A.5 Inventory and Payment Views
+### 5 Inventory and Payment Views
 
 ```sql
 -- Inventory Management
@@ -791,7 +791,7 @@ CREATE OR REPLACE JSON RELATIONAL DUALITY VIEW payments_dv AS
   };
 ```
 
-### A.6 Sample CRUD Operations
+### 6 Sample CRUD Operations
 
 ```sql
 -- CREATE: Add new customer
@@ -883,3 +883,21 @@ JOIN payments_dv p ON json_value(f.data, '$._id') = (
 GROUP BY json_value(f.data, '$.title'), json_value(f.data, '$.rentalRate')
 ORDER BY total_revenue DESC;
 ```
+
+--- 
+
+### **Questions/problems/errors/need to vent or help**
+- Please feel free to contact [Matt DeMarco](mailto:matthew.demarco@oracle.com)
+
+---
+
+## References
+- [Sakila ports](https://github.com/jOOQ/sakila)
+
+- [Outliers, high-entropy and flex columns in JSON-to-Duality by Julian Dontcheff](https://juliandontcheff.wordpress.com/2024/12/19/outliers-high-entropy-and-flex-columns-in-json-to-duality/)
+
+- [JSON Relational Duality: The Revolutionary Unification of Document, Object, and Relational Models](https://blogs.oracle.com/database/post/json-relational-duality-app-dev)
+
+- [JSON Relational Duality](https://www.oracle.com/database/json-relational-duality/)
+
+- [JSON-Relational Duality Developer's Guide](https://docs.oracle.com/en/database/oracle/oracle-database/23/jsnvu/index.html)
