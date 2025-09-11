@@ -162,21 +162,21 @@ This guide walks through the installation, configuration, and verification of **
 
 Setting parameters
 ```bash
-/home/oracle/ords/bin/ords config set jdbc.MaxConnectionReuseCount 5000
-/home/oracle/ords/bin/ords config set jdbc.MaxConnectionReuseTime 900
-/home/oracle/ords/bin/ords config set jdbc.SecondsToTrustIdleConnection 1
-/home/oracle/ords/bin/ords config set jdbc.InitialLimit 100
-/home/oracle/ords/bin/ords config set jdbc.MaxLimit 100
+/home/oracle/ords/bin/ords --config /home/oracle/ords_config config set jdbc.MaxConnectionReuseCount 5000
+/home/oracle/ords/bin/ords --config /home/oracle/ords_config config set jdbc.MaxConnectionReuseTime 900
+/home/oracle/ords/bin/ords --config /home/oracle/ords_config config set jdbc.SecondsToTrustIdleConnection 1
+/home/oracle/ords/bin/ords --config /home/oracle/ords_config config set jdbc.InitialLimit 100
+/home/oracle/ords/bin/ords --config /home/oracle/ords_config config set jdbc.MaxLimit 100
 ```
 
 Viewing parameters
 ```bash
 
-/home/oracle/ords/bin/ords config info jdbc.MaxConnectionReuseCount 
-/home/oracle/ords/bin/ords config info jdbc.MaxConnectionReuseTime 
-/home/oracle/ords/bin/ords config info jdbc.SecondsToTrustIdleConnection 
-/home/oracle/ords/bin/ords config info jdbc.InitialLimit 
-/home/oracle/ords/bin/ords config info jdbc.MaxLimit 
+/home/oracle/ords/bin/ords --config /home/oracle/ords_config config info jdbc.MaxConnectionReuseCount 
+/home/oracle/ords/bin/ords --config /home/oracle/ords_config config info jdbc.MaxConnectionReuseTime 
+/home/oracle/ords/bin/ords --config /home/oracle/ords_config config info jdbc.SecondsToTrustIdleConnection 
+/home/oracle/ords/bin/ords --config /home/oracle/ords_config config info jdbc.InitialLimit 
+/home/oracle/ords/bin/ords --config /home/oracle/ords_config config info jdbc.MaxLimit 
 ```
 
 5. Oracle Database API for MongoDB
