@@ -160,12 +160,23 @@ This guide walks through the installation, configuration, and verification of **
 4. Useful settings for high performance
     - https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/24.4/ordig/enabling-and-configuring-oracle-database-api-mongodb.html#GUID-8A4B6CB7-CDA3-49F6-AFBA-D4CBEA1A188F
 
+Setting parameters
 ```bash
 /home/oracle/ords/bin/ords config set jdbc.MaxConnectionReuseCount 5000
 /home/oracle/ords/bin/ords config set jdbc.MaxConnectionReuseTime 900
 /home/oracle/ords/bin/ords config set jdbc.SecondsToTrustIdleConnection 1
 /home/oracle/ords/bin/ords config set jdbc.InitialLimit 100
 /home/oracle/ords/bin/ords config set jdbc.MaxLimit 100
+```
+
+Viewing parameters
+```bash
+
+/home/oracle/ords/bin/ords config info jdbc.MaxConnectionReuseCount 
+/home/oracle/ords/bin/ords config info jdbc.MaxConnectionReuseTime 
+/home/oracle/ords/bin/ords config info jdbc.SecondsToTrustIdleConnection 
+/home/oracle/ords/bin/ords config info jdbc.InitialLimit 
+/home/oracle/ords/bin/ords config info jdbc.MaxLimit 
 ```
 
 5. Oracle Database API for MongoDB
