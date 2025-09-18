@@ -89,7 +89,7 @@ EOF
 ```bash
 sqlplus matt/matt@'(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=127.0.0.1)(PORT=1521))
     (CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=FREEPDB1)))'<<EOF
-    execute ords.enable_schema('tim');
+    execute ords.enable_schema(p_schema=>'tim');
     exit;
 EOF
 ```
