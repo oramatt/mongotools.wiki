@@ -69,7 +69,7 @@ Verify the configuration:
 ```bash
 sqlplus sys/Oradoc_db1@'(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=127.0.0.1)(PORT=1521))
     (CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=FREEPDB1)))' as sysdba <<EOF
-    grant soda_app, create session, create table, create view, create sequence, create procedure, create job, unlimited tablespace to matt;
+    grant soda_app, db_developer_role, create session, create table, create view, create sequence, create procedure, create job, unlimited tablespace to matt;
     exit;
 EOF
 ```
@@ -89,7 +89,7 @@ EOF
 ```bash
 sqlplus matt/matt@'(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=127.0.0.1)(PORT=1521))
     (CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=FREEPDB1)))'<<EOF
-    execute ords.enable_schema(p_schema=>'tim');
+    exec ords.enable_schema(p_schema=>'tim');
     exit;
 EOF
 ```
