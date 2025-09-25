@@ -168,14 +168,13 @@ flowchart TD
     B --> C[Check User Status in DBA_USERS]
     C --> D{Status?}
     D -->|OPEN| Z[No action needed]
-    D -->|LOCKED or EXPIRED| E[Alter user: lock & expire (if simulating issue)]
-    E --> F[Reset password with ALTER USER ... IDENTIFIED BY ... UNLOCK]
-    F --> G[Re-check User Status in DBA_USERS]
-    G --> H{Status = OPEN?}
-    H -->|Yes| I[Schema ready for ORDS access]
-    H -->|No| J[Troubleshoot further]
-    I --> K[End]
-    J --> K[End]
+    D -->|LOCKED or EXPIRED| E[Reset password with ALTER USER ... IDENTIFIED BY ... UNLOCK]
+    E --> F[Re-check User Status in DBA_USERS]
+    F --> G{Status = OPEN?}
+    G -->|Yes| H[Schema ready for ORDS access]
+    G -->|No| I[Troubleshoot further]
+    H --> J[End]
+    I --> J[End]
 ```
 
 
