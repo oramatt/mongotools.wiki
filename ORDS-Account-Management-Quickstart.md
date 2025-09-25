@@ -140,6 +140,8 @@ alter user tim identified by timmytime account unlock;
 alter user tim identified by tim account unlock;
 ```
 
+- User account can now login to ORDS enable utilities
+
 --- 
 ## Summary
 This guide is used as an example and should be modified per your unique requirements.
