@@ -1,8 +1,8 @@
 ## Overview
 This document provides practical guidance for managing key Oracle REST Data Services (ORDS) accounts, particularly ORDS_PUBLIC_USER and ORDS-enabled schema users.
 
-The **ORDS_PUBLIC_USER** is a specific account that enables the user to proxy to the relevant Oracle REST Data Services-enabled schema.
-The **ORDS_METADATA** is the owner of the PL/SQL packages used for implementing many Oracle REST Data Services capabilities. It is not accessed directly by Oracle REST Data Services; the Oracle REST Data Services application never creates a connection to the ORDS_METADATA schema.
+- The **ORDS_PUBLIC_USER** is a specific account that enables the user to proxy to the relevant Oracle REST Data Services-enabled schema.
+- The **ORDS_METADATA** is the owner of the PL/SQL packages used for implementing many Oracle REST Data Services capabilities. It is not accessed directly by Oracle REST Data Services; the Oracle REST Data Services application never creates a connection to the ORDS_METADATA schema.
 
 ---
 
