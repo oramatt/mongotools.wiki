@@ -105,7 +105,15 @@ where
 exec ords.enable_schema(p_schema=>'&&new_username');
 ```
 
-- Checking user status
+- Checking to ensure user schema is ORDS enabled
+```sql
+select 
+    pattern as url_pattern,
+    status as ords_status
+from dba_ords_schemas
+```
+
+- Checking user account status
 ```sql
 select 
 	username,
