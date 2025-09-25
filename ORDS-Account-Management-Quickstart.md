@@ -164,7 +164,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A[Start: Enable ORDS Schema] --> B[Run: exec ords.enable_schema(p_schema='username')]
+    A[Start: Enable ORDS Schema] --> B[Run: exec ords.enable_schema]
     B --> C[Check User Status in DBA_USERS]
     C --> D{Status?}
     D -->|OPEN| Z[No action needed]
@@ -177,6 +177,10 @@ flowchart TD
     I --> J[End]
 ```
 
+---
+## Question/comments/concerns
+- Please feel free to contact [Matt DeMarco](mailto:matthew.demarco@oracle.com)
+
 
 ---
 ## Appendix 
@@ -186,8 +190,5 @@ Associated documentation:
 - [ORDS Configuration Files](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.2/ordig/about-REST-configuration-files.html)
 - [Jeff Smith blog post](https://www.thatjeffsmith.com/archive/2017/06/how-to-update-the-ords_public_user-password/)
 
----
-## Question/comments/concerns
-- Please feel free to contact [Matt DeMarco](mailto:matthew.demarco@oracle.com)
 
 
