@@ -138,7 +138,7 @@ This guide is used as an example and should be modified per your unique requirem
 
 
 ---
-## Workflow
+## Workflows
 - ORDS_PUBLIC_USER flow
 
 ```mermaid
