@@ -140,6 +140,7 @@ This guide is used as an example and should be modified per your unique requirem
 ---
 ## Workflow
 - ORDS_PUBLIC_USER flow
+
 ```mermaid
 flowchart TD
     A[Start: Check ORDS_PUBLIC_USER Status] --> B{Status?}
@@ -160,9 +161,10 @@ flowchart TD
 ```
 
 - ORDS Enabled User
+
 ```mermaid
 flowchart TD
-    A[Start: Enable ORDS Schema] --> B[Run: exec ords.enable_schema(p_schema=>'username')]
+    A[Start: Enable ORDS Schema] --> B[Run: exec ords.enable_schema(p_schema='username')]
     B --> C[Check User Status in DBA_USERS]
     C --> D{Status?}
     D -->|OPEN| Z[No action needed]
@@ -176,9 +178,6 @@ flowchart TD
     J --> K[End]
 ```
 
----
-## Question/comments/concerns
-- Please feel free to contact [Matt DeMarco](mailto:matthew.demarco@oracle.com)
 
 ---
 ## Appendix 
@@ -187,5 +186,9 @@ Associated documentation:
 - [ORDS Database Users](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.2/ordig/installing-REST-data-services.html#GUID-219A24C1-16E7-4001-9F9F-0DD2788540AF)
 - [ORDS Configuration Files](https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.2/ordig/about-REST-configuration-files.html)
 - [Jeff Smith blog post](https://www.thatjeffsmith.com/archive/2017/06/how-to-update-the-ords_public_user-password/)
+
+---
+## Question/comments/concerns
+- Please feel free to contact [Matt DeMarco](mailto:matthew.demarco@oracle.com)
 
 
