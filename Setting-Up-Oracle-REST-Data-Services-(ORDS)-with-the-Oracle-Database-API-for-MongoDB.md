@@ -66,10 +66,11 @@ Verify the configuration:
 
 ### **Grant SODA and Required Permissions**
 - Change user per site requirements
+- This will create an 'administrative' user that can switch between MongoDB databases
 ```bash
 sqlplus sys/Oradoc_db1@'(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=127.0.0.1)(PORT=1521))
     (CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=FREEPDB1)))' as sysdba <<EOF
-    grant soda_app, db_developer_role, create session, create table, create view, create sequence, create procedure, create job, unlimited tablespace to matt;
+    grant soda_app, db_developer_role, create session, create table, create view, create sequence, create procedure, create job, create user, alter user, drop user, unlimited tablespace to to matt;
     exit;
 EOF
 ```
