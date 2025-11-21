@@ -9,7 +9,7 @@ This configuration is designed to:
 - Automatically **fail over** to a healthy backend if one ORDS server becomes unavailable  
 - Provide a real-time **monitoring dashboard** via the HAProxy stats interface  
 
-The result is a resilient, production-ready high-availability configuration for API-driven MongoDB workloads backed by the Oracle Database API for MongoDB.
+The result is a resilient, production-ready high-availability configuration for MongoDB workloads backed by the Oracle Database API for MongoDB.
 
 ---
 
@@ -175,31 +175,35 @@ Production-ready and compatible with:
 ```mermaid
 flowchart LR
 
-    subgraph Clients[Clients]
+    subgraph Clients [Clients]
         A1[mongosh]
         A2[MongoDB Compass]
-        A3[REST API Clients<br>(curl, Postman, apps)]
+        A3[Node.js Apps]
+        A3[REST API Clients - curl, Postman, etc...]
     end
 
-    subgraph LB[HAProxy Load Balancer<br>Ports: 27017 / 8080 / 8443]
-        LB1[HAProxy<br><br>
-            • Sticky Sessions (src)<br>
-            • Automatic Failover<br>
-            • Health Checks<br>
-            • Stats Dashboard :8404<br>
-            • TLS Passthrough]
+    subgraph LB [HAProxy Load Balancer - Ports 27017 8080 8443]
+        LB1[HAProxy, Sticky Sessions, Automatic Failover, Health Checks, Stats Dashboard, TLS Passthrough]
     end
 
-    subgraph Backend[ORDS / Oracle Database API for MongoDB Servers]
-        B1(10.0.0.149<br>mongod + ORDS)
-        B2(10.0.0.140<br>mongod + ORDS)
-        B3(10.0.0.214<br>mongod + ORDS)
+    subgraph Backend [ORDS and Oracle Database API for MongoDB Servers]
+        B1[10.0.0.149 ORDS MongoDB API]
+        B2[10.0.0.140 ORDS MongoDB API]
+        B3[10.0.0.214 ORDS MongoDB API]
     end
 
-    A1 -->|mongodb://...27017| LB1
-    A2 -->|mongodb://...27017| LB1
-    A3 -->|http(s)://...8080/8443| LB1
+    subgraph RAC [Oracle Database 3 Node RAC Cluster]
+        R1[RAC Node 1]
+        R2[RAC Node 2]
+        R3[RAC Node 3]
+    end
 
+    %% Client to HAProxy connections
+    A1 -->|mongodb 27017| LB1
+    A2 -->|mongodb 27017| LB1
+    A3 -->|http or https| LB1
+
+    %% HAProxy to ORDS cluster
     LB1 -->|27017 MongoDB| B1
     LB1 -->|27017 MongoDB| B2
     LB1 -->|27017 MongoDB| B3
@@ -212,9 +216,24 @@ flowchart LR
     LB1 -->|8443 HTTPS| B2
     LB1 -->|8443 HTTPS| B3
 
+    %% ORDS systems to Oracle RAC database
+    B1 -->|SQL Net| R1
+    B1 -->|SQL Net| R2
+    B1 -->|SQL Net| R3
+
+    B2 -->|SQL Net| R1
+    B2 -->|SQL Net| R2
+    B2 -->|SQL Net| R3
+
+    B3 -->|SQL Net| R1
+    B3 -->|SQL Net| R2
+    B3 -->|SQL Net| R3
+
     classDef darker fill:#1a1a1a,stroke:#444,color:#fff;
     class LB darker;
     class Backend darker;
+    class RAC darker;
+
 ```
 
 ---
