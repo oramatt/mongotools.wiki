@@ -331,7 +331,7 @@ flowchart LR
         A1[mongosh]
         A2[MongoDB Compass]
         A3[Node.js Apps]
-        A3[REST API Clients - curl, Postman, etc...]
+        A4[REST API Clients - curl, Postman, etc...]
     end
 
     subgraph LB [HAProxy Load Balancer - Ports 27017 8080 8443]
