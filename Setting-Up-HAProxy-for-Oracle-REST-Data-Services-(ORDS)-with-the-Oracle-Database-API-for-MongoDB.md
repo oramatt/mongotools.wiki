@@ -203,7 +203,7 @@ Forwards encrypted HTTPS connections to backend servers running ORDS on port 844
 
 # Backend Configuration Explained
 
-Backends define how HAProxy distributes traffic among ORDS and MongoDB API nodes, including load balancing, failover, and stickiness behavior.
+Backends define how HAProxy distributes traffic among ORDS nodes, including load balancing, failover, and stickiness behavior.
 
 ---
 
