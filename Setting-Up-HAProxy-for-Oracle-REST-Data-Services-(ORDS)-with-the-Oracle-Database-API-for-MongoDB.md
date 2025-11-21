@@ -240,3 +240,62 @@ flowchart LR
 ## Question/comments/concerns
 - Please feel free to contact [Matt DeMarco](mailto:matthew.demarco@oracle.com)
 
+---
+
+# Appendix – References
+
+## Oracle REST Data Services (ORDS)
+- ORDS Documentation Library  
+  https://docs.oracle.com/en/database/oracle/apex/ords/index.html  
+- ORDS Configuration Guide  
+  https://docs.oracle.com/en/database/oracle/apex/ords/23.3/aelig/ords-configuring.html  
+- ORDS Architecture Overview  
+  https://docs.oracle.com/en/database/oracle/apex/ords/23.3/aelig/ords-architecture.html  
+
+## Oracle Database API for MongoDB
+- Oracle Database API for MongoDB (Home Page)  
+  https://docs.oracle.com/en/database/oracle/mongodb-api/index.html  
+- MongoDB API for Oracle Database – Overview  
+  https://docs.oracle.com/en/database/oracle/mongodb-api/mdbag/index.html  
+- MongoDB API for Oracle Database – Supported Driver Features  
+  https://docs.oracle.com/en/database/oracle/mongodb-api/mdbag/features-supported.html  
+
+## Oracle Database & RAC
+- Oracle RAC Overview  
+  https://docs.oracle.com/en/database/oracle/oracle-database/23/racad/index.html  
+- Oracle Net Services Admin Guide  
+  https://docs.oracle.com/en/database/oracle/oracle-database/23/netag/index.html  
+- Configuring Services for RAC  
+  https://docs.oracle.com/en/database/oracle/oracle-database/23/racad/services-overview.html  
+
+## HAProxy Documentation
+- HAProxy Configuration Manual  
+  https://docs.haproxy.org  
+- HAProxy TLS & SSL Configuration Guide  
+  https://docs.haproxy.org/3.0/configuration/ssl.html  
+- HAProxy Logging & Monitoring  
+  https://docs.haproxy.org/3.0/management.html  
+- Runtime Administration Socket Reference  
+  https://docs.haproxy.org/3.0/management.html#9.3-runtime-api  
+
+## MongoDB Client Connectivity
+- Mongosh Documentation  
+  https://www.mongodb.com/docs/mongodb-shell/  
+- MongoDB Connection String URI Reference  
+  https://www.mongodb.com/docs/manual/reference/connection-string/  
+- MongoDB TLS/SSL Guide  
+  https://www.mongodb.com/docs/manual/tutorial/configure-ssl/  
+
+## SELinux and Networking
+- SELinux Port Management  
+  https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/selinux_users_and_administrators_guide/sect-security-enhanced_linux-working_with_selinux-booleans  
+- semanage Port Command Reference  
+  https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/security_guide/sec-adding_a_port_to_selinux  
+
+## System Administration & OS Tuning
+- Linux Kernel TCP Tuning  
+  https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/assembly_adjusting-kernel-network-settings_configuring-and-managing-networking  
+- Increasing File Descriptor Limits  
+  https://access.redhat.com/solutions/61334  
+
+
