@@ -18,9 +18,9 @@ The result is a resilient, production-ready high-availability configuration for 
 Before you begin, ensure that:
 
 - Each ORDS server is fully running and configured with the Oracle Database API for MongoDB  
+- All ORDS servers are reachable on ports **27017**, **8080**, and **8443**  
 - You have at least one CentOS/Oracle Linux VM for HAProxy  
 - SELinux is configured appropriately for HAProxy (or disabled)  
-- All backend servers are reachable on ports **27017**, **8080**, and **8443**  
 
 ---
 
@@ -139,7 +139,159 @@ listen stats
     stats auth admin:password123
 ```
 
+Restart HAProxy with the new configuration:
+```bash
+sudo systemctl restart haproxy
+```
+
 ---
+
+# Frontend Configuration Explained
+
+Frontends define how HAProxy listens for incoming connections and which backend they should be routed to.
+
+## MongoDB Frontend (Port 27017)
+
+### `frontend fe_mongo_27017`
+Defines a frontend responsible for handling all inbound MongoDB wire-protocol connections such as:
+- mongosh
+- MongoDB Compass
+- MongoDB drivers (Node.js, Java, Python, Go, etc.)
+
+### `bind *:27017`
+Listens on all network interfaces on port **27017**, the default MongoDB port.
+
+### `mode tcp`
+Uses raw TCP proxying required for MongoDB’s binary wire protocol.
+
+### `default_backend be_mongo_27017`
+Routes all MongoDB client traffic to the backend named `be_mongo_27017`.
+
+---
+
+## HTTP Frontend (Port 8080)
+
+### `frontend fe_http_8080`
+Defines the listener for ORDS HTTP traffic.
+
+### `bind *:8080`
+Listens on port **8080**, typically ORDS's unsecured HTTP endpoint.
+
+### `mode tcp`
+Traffic is forwarded as raw TCP; HAProxy does not inspect or terminate HTTP.
+
+### `default_backend be_http_8080`
+Routes HTTP traffic to the backend group for port 8080.
+
+---
+
+## HTTPS Frontend (Port 8443)
+
+### `frontend fe_https_8443`
+Handles incoming HTTPS requests for ORDS.
+
+### `bind *:8443`
+Listens on all interfaces on port **8443**, used for ORDS HTTPS.
+
+### `mode tcp`
+Enables **TLS passthrough**, meaning HAProxy does not decrypt SSL.
+
+### `default_backend be_https_8443`
+Forwards encrypted HTTPS connections to backend servers running ORDS on port 8443.
+
+---
+
+# Backend Configuration Explained
+
+Backends define how HAProxy distributes traffic among ORDS and MongoDB API nodes, including load balancing, failover, and stickiness behavior.
+
+---
+
+## MongoDB Backend (Port 27017)
+
+### `backend be_mongo_27017`
+Defines the backend group that MongoDB clients will be routed to.
+
+### `mode tcp`
+Enables raw TCP proxying for MongoDB wire protocol.
+
+### `balance roundrobin`
+Distributes new client connections evenly across ORDS servers.
+
+### `stick-table type ip size 200k expire 30m`
+Creates a table that tracks clients by IP to support session stickiness:
+- `type ip` tracks by source IP
+- `size 200k` supports large workloads
+- `expire 30m` removes inactive entries after 30 minutes
+
+### `stick on src`
+Pins each client’s source IP to a specific backend server to maintain stable MongoDB sessions.
+
+### `default-server fall 3 rise 2 on-marked-down shutdown-sessions`
+Controls health and failover behavior:
+- `fall 3`: mark server DOWN after 3 failed checks
+- `rise 2`: mark server UP after 2 successful checks
+- `on-marked-down shutdown-sessions`: terminate active sessions when a node fails so clients reconnect immediately
+
+### Backend servers
+```
+server s1 10.0.0.149:27017 check inter 1s
+server s2 10.0.0.140:27017 check inter 1s
+server s3 10.0.0.214:27017 check inter 1s
+```
+Each line defines:
+- server name (`s1`, `s2`, `s3`)
+- server IP and port
+- `check` enables health checks
+- `inter 1s` checks server health every second
+
+---
+
+## HTTP Backend (Port 8080)
+
+### `backend be_http_8080`
+Defines the group of ORDS HTTP servers.
+
+### `mode tcp`
+No HTTP inspection—HAProxy forwards traffic directly.
+
+### `balance roundrobin`
+Evenly distributes HTTP connections across ORDS servers.
+
+### Backend server definitions
+```
+server s1 10.0.0.149:8080 check inter 2s fall 3 rise 2
+server s2 10.0.0.140:8080 check inter 2s fall 3 rise 2
+server s3 10.0.0.214:8080 check inter 2s fall 3 rise 2
+```
+Meaning:
+- check server health every 2 seconds
+- mark down after 3 failures
+- mark up after 2 successes
+
+---
+
+## HTTPS Backend (Port 8443)
+
+### `backend be_https_8443`
+Handles encrypted HTTPS traffic for ORDS.
+
+### `mode tcp`
+Requires TCP passthrough to maintain end-to-end TLS.
+
+### `balance roundrobin`
+Distributes TLS connections evenly across ORDS servers.
+
+### Backend server definitions
+```
+server s1 10.0.0.149:8443 check inter 2s fall 3 rise 2
+server s2 10.0.0.140:8443 check inter 2s fall 3 rise 2
+server s3 10.0.0.214:8443 check inter 2s fall 3 rise 2
+```
+Same health and failover behavior as the HTTP backend.
+
+---
+
 
 # Testing MongoDB Connectivity Through HAProxy
 
@@ -248,7 +400,7 @@ flowchart LR
 - ORDS Documentation Library  
   https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/ 
 - ORDS Configuration Guide  
-	https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.3/ordig/configuring-additional-databases.html 
+    https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.3/ordig/configuring-additional-databases.html 
 - ORDS Architecture Overview  
   https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.3/orddg/developing-REST-applications.html#GUID-EF02529D-79C3-4FB3-89A8-06329878C71B__FIG_FDK_TTL_GTB 
 
