@@ -246,18 +246,18 @@ flowchart LR
 
 ## Oracle REST Data Services (ORDS)
 - ORDS Documentation Library  
-  https://docs.oracle.com/en/database/oracle/apex/ords/index.html  
+  https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/ 
 - ORDS Configuration Guide  
-  https://docs.oracle.com/en/database/oracle/apex/ords/23.3/aelig/ords-configuring.html  
+	https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.3/ordig/configuring-additional-databases.html 
 - ORDS Architecture Overview  
-  https://docs.oracle.com/en/database/oracle/apex/ords/23.3/aelig/ords-architecture.html  
+  https://docs.oracle.com/en/database/oracle/oracle-rest-data-services/25.3/orddg/developing-REST-applications.html#GUID-EF02529D-79C3-4FB3-89A8-06329878C71B__FIG_FDK_TTL_GTB 
 
 ## Oracle Database API for MongoDB
 - Oracle Database API for MongoDB (Home Page)  
-  https://docs.oracle.com/en/database/oracle/mongodb-api/index.html  
+  https://docs.oracle.com/en/database/oracle/mongodb-api/mgapi/index.html 
 - MongoDB API for Oracle Database – Overview  
-  https://docs.oracle.com/en/database/oracle/mongodb-api/mdbag/index.html  
-- MongoDB API for Oracle Database – Supported Driver Features  
+  https://docs.oracle.com/en/database/oracle/mongodb-api/mgapi/overview-oracle-database-api-mongodb.html 
+- MongoDB API for Oracle Database – Supported Driver Features 
   https://docs.oracle.com/en/database/oracle/mongodb-api/mdbag/features-supported.html  
 
 ## Oracle Database & RAC
@@ -266,7 +266,7 @@ flowchart LR
 - Oracle Net Services Admin Guide  
   https://docs.oracle.com/en/database/oracle/oracle-database/23/netag/index.html  
 - Configuring Services for RAC  
-  https://docs.oracle.com/en/database/oracle/oracle-database/23/racad/services-overview.html  
+  https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/workload-management-with-dynamic-database-services.html  
 
 ## HAProxy Documentation
 - HAProxy Configuration Manual  
