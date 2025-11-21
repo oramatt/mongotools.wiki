@@ -9,7 +9,7 @@ This configuration is designed to:
 - Automatically **fail over** to a healthy backend if one ORDS server becomes unavailable  
 - Provide a real-time **monitoring dashboard** via the HAProxy stats interface  
 
-The result is a resilient, production-ready high-availability configuration for MongoDB workloads backed by the Oracle Database API for MongoDB.
+The result is a resilient, production-ready high-availability configuration for API-driven MongoDB workloads backed by the Oracle Database API for MongoDB.
 
 ---
 
@@ -71,7 +71,7 @@ defaults
 # FRONTENDS
 ###############################################
 
-# MongoDB (wiredTiger / mongosh / Compass)
+# MongoDB (mongosh / Compass / Node.js)
 frontend fe_mongo_27017
     bind *:27017
     mode tcp
