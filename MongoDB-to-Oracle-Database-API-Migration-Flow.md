@@ -1,4 +1,3 @@
-# MongoDB to Oracle Database API Migration Flow
 ## Implementation Guide
 
 ### Author
