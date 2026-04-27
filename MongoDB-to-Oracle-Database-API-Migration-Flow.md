@@ -198,14 +198,14 @@ B --> C[Optimize Phase: AWR Analysis] --> D[System Performs]
 
 | Phase   | Tool                     | Purpose                          |
 |---------|--------------------------|----------------------------------|
-| Plan    | mongoserverStatus.sh     | Workload analysis                |
-| Plan    | mongoProfileExport.sh    | Deep profiling                   |
-| Plan    | extract_schemas          | Schema analysis                  |
-| Prepare | mongoPrepare.py          | Environment validation           |
-| Execute | mongoDump.sh             | Bulk data migration              |
-| Execute | GG4MongoDB.sh            | CDC replication                  |
-| Validate| mongoPrepare.py          | Post validation                  |
-| Validate| mongoReplay              | Workload replay                  |
+| Plan    | [mongoserverStatus.sh](https://github.com/oramatt/mongotools/blob/main/mongoserverStatus.sh)     | Workload analysis                |
+| Plan    | [mongoProfileExport.sh](https://github.com/oramatt/mongotools/blob/main/mongoProfileExport.sh)    | Deep profiling                   |
+| Plan    | [extract_schemas](https://github.com/oramatt/extract_schemas)          | Schema analysis                  |
+| Prepare | [mongoPrepare.py](https://github.com/oramatt/mongotools/blob/main/mongoPrepare.py)          | Environment validation           |
+| Execute | [mongoDump.sh](https://github.com/oramatt/mongotools/blob/main/mongoDump.sh)             | Bulk data migration              |
+| Execute | [GG4MongoDB.sh](https://github.com/oramatt/container_scripts/tree/main/GoldenGate)            | CDC replication                  |
+| Validate| [mongoPrepare.py](https://github.com/oramatt/mongotools/blob/main/mongoPrepare.py)          | Post validation                  |
+| Validate| [mongoReplay](https://github.com/oramatt/mongoReplay)              | Workload replay                  |
 | Optimize| AWR                      | Performance tuning               |
 
 ---
